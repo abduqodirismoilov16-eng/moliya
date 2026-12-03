@@ -338,7 +338,7 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 /* GitHub Pages / Telegram uchun: Apps Script "Web app" havolasi (…/exec).
    Apps Script ichida ochilganda kerak emas. */
 var API_URL = '';
-var VERSION = '5.3';
+var VERSION = '5.3.1';
 
 /* ---------------- Muhit ---------------- */
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -1108,7 +1108,7 @@ function vSettings() {
   var botOn = D.bot && D.bot.ulangan;
   h += '<div class="label-up">Telegram bot</div><div class="glass list">' +
     row('botInfo', '', 'send', 'Telegram bot', val(botOn ? 'Ulangan ✓' : 'Ulanmagan')) +
-    (botOn ? row('togBot', 'bot_hisobot', 'moon', 'Kechki hisobot (21:00)', togB('bot_hisobot')) + row('togBot', 'bot_eslatma', 'repeat', 'To\'lov eslatmalari (09:00)', togB('bot_eslatma')) + (planOn() ? row('togBot', 'bot_ertalab', 'flag', 'Ertalabki limit (08:00)', togB('bot_ertalab')) : '') : '') + '</div>';
+    (botOn ? row('togBot', 'bot_hisobot', 'moon', 'Kunlik hisobot (ertalab 07:00)', togB('bot_hisobot')) + row('togBot', 'bot_eslatma', 'repeat', 'To\'lov eslatmalari (09:00)', togB('bot_eslatma')) + (planOn() ? row('togBot', 'bot_ertalab', 'flag', 'Ertalabki limit (08:00)', togB('bot_ertalab')) : '') : '') + '</div>';
   h += '<div class="label-up">Ko\'rinish</div><div class="glass list">' +
     row('baseCur', '', 'globe', 'Asosiy valyuta', val(base())) +
     row('togSet', 'belgi_chapda', 'side', 'Valyuta belgisi chapda', tog('belgi_chapda')) +
