@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#F4F7FE">
 <meta name="color-scheme" content="light dark">
 <title>Abduqodir · Moliya</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -14,7 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Moliya">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{
@@ -69,7 +69,7 @@ body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-s
 button,input,select,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer}
 #app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:110px}
-.hdr{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + env(safe-area-inset-top)) 20px 12px;gap:10px;color:var(--hdr)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:calc(16px + var(--sat,env(safe-area-inset-top,0px))) 20px 12px;gap:10px;color:var(--hdr)}
 .hdr h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
 .hdr .sub{font-size:13px;color:var(--ink2);font-weight:500}
 .wrap{padding:0 20px}
@@ -118,7 +118,7 @@ button{cursor:pointer}
 .monthnav{display:flex;align-items:center;gap:2px;padding:4px;border-radius:22px}
 .monthnav button{width:34px;height:34px;border:0;border-radius:17px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .monthnav b{font-size:14px;padding:0 4px;min-width:72px;text-align:center}
-nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:calc(100% - 32px);max-width:488px;height:70px;border-radius:35px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;z-index:20;background:var(--nav);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--sab,env(safe-area-inset-bottom,0px)));width:calc(100% - 32px);max-width:488px;height:70px;border-radius:35px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;z-index:20;background:var(--nav);border:1px solid var(--glass-b);box-shadow:var(--glass-sh);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 nav.tabs button{justify-self:center;width:66px;height:54px;border:0;border-radius:20px;background:transparent;color:var(--ink3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;transition:background .2s,color .2s,transform .12s}
 nav.tabs button.on{color:var(--pri-ink);background:var(--tab-on)}
 nav.tabs button.on svg{stroke-width:2.5}
@@ -153,7 +153,7 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:29px;background:var(--p
 /* sheets */
 .overlay{position:fixed;inset:0;background:var(--overlay);z-index:40;display:none;align-items:flex-end;justify-content:center}
 .overlay.open{display:flex;animation:fade .18s}
-.panel{width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));background:var(--solid);box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s cubic-bezier(.2,.8,.2,1)}
+.panel{width:100%;max-width:520px;max-height:90vh;overflow:auto;border-radius:28px 28px 0 0;padding:10px 20px calc(24px + var(--sab,env(safe-area-inset-bottom,0px)));background:var(--solid);box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--track);margin:0 auto 12px}
 .panel h3{margin:4px 0 14px;font-size:19px;font-weight:800}
 label.f{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin:12px 2px 6px}
@@ -165,7 +165,7 @@ select.inp{appearance:none}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 /* add screen */
-#add{position:fixed;inset:0;z-index:30;background:var(--bg);background-color:var(--addbg);display:none;flex-direction:column;max-width:520px;margin:0 auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#add{position:fixed;inset:0;z-index:30;background:var(--bg);background-color:var(--addbg);display:none;flex-direction:column;max-width:520px;margin:0 auto;padding-bottom:calc(16px + var(--sab,env(safe-area-inset-bottom,0px)))}
 #add.open{display:flex;animation:fade .15s}
 .amount{display:flex;flex-direction:column;align-items:center;padding:14px 20px 6px}
 .amount .expr{font-size:14px;font-weight:600;color:var(--ink2);min-height:18px}
@@ -182,7 +182,7 @@ select.inp{appearance:none}
 .keys button.ok{background:var(--pri-grad);box-shadow:var(--pri-glow);color:#fff;border:0}
 .keys button:active{transform:scale(.95)}
 .wrapli .t,.wrapli .s{white-space:normal;overflow:visible;text-overflow:clip}
-#lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(64px + env(safe-area-inset-top)) 28px calc(34px + env(safe-area-inset-bottom));background:var(--hero);color:#fff;animation:fade .2s}
+#lock{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(64px + var(--sat,env(safe-area-inset-top,0px))) 28px calc(34px + var(--sab,env(safe-area-inset-bottom,0px)));background:var(--hero);color:#fff;animation:fade .2s}
 #lock.out{opacity:0;transition:opacity .2s}
 .lk-top{display:flex;flex-direction:column;align-items:center;gap:8px}
 .lk-t{font-size:22px;font-weight:800;margin-top:8px}.lk-s{font-size:14px;opacity:.8;min-height:20px;text-align:center}.lk-s.bad{color:#FFB4BD;opacity:1}
@@ -191,7 +191,7 @@ select.inp{appearance:none}
 .lk-keys button{width:76px;height:76px;border-radius:38px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .lk-keys button:active{background:rgba(255,255,255,.28);transform:scale(.94)}
 .lk-keys button[data-k=bio],.lk-keys button[data-k=del]{background:transparent}
-.pend{display:inline-flex;vertical-align:-1px;margin-right:5px;color:var(--pri,#2148C9);opacity:.75;animation:pendSpin 1.4s linear infinite}@keyframes pendSpin{to{transform:rotate(360deg)}}.eyeb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;border:0;padding:0;background:rgba(33,72,201,.08);color:var(--ink2,#3A4670);cursor:pointer;flex:none}.eyeb.dk{background:rgba(255,255,255,.16);color:#fff}.qpill.bad{background:#C42B3C}.qpill{cursor:pointer;position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#B26A00;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pend{display:inline-flex;vertical-align:-1px;margin-right:5px;color:var(--pri,#2148C9);opacity:.75;animation:pendSpin 1.4s linear infinite}@keyframes pendSpin{to{transform:rotate(360deg)}}.eyeb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;border:0;padding:0;background:rgba(33,72,201,.08);color:var(--ink2,#3A4670);cursor:pointer;flex:none}.eyeb.dk{background:rgba(255,255,255,.16);color:#fff}.qpill.bad{background:#C42B3C}.qpill{cursor:pointer;position:fixed;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px);left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#B26A00;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0B1530;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;z-index:60;display:none;max-width:calc(100% - 40px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .loading{display:flex;align-items:center;justify-content:center;min-height:70vh;flex-direction:column;gap:14px;color:var(--hdr);font-weight:600}
 .spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--pri);animation:sp 1s linear infinite}
@@ -229,7 +229,7 @@ select.inp{appearance:none}
   --track:rgba(255,255,255,.09);--line:rgba(255,255,255,.07);--nav:rgba(13,19,46,.9);--tab-on:rgba(90,130,255,.15);--addbg:#0A1029;
 }
 html{background:#E9EFFC}
-.hdr{padding:calc(14px + env(safe-area-inset-top)) 18px 12px}
+.hdr{padding:calc(14px + var(--sat,env(safe-area-inset-top,0px))) 18px 12px}
 .hdr h1{font-size:30px;letter-spacing:-.8px}
 .wrap{padding:0 18px}
 .glass{border-radius:22px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
@@ -267,7 +267,7 @@ html{background:#E9EFFC}
 .quick button:nth-child(2) .orb{background:var(--t2);color:#fff}
 .quick button:nth-child(1) .orb{background:var(--t1);color:#fff}
 /* pastki menyu: ekranga yopishgan shisha panel */
-nav.tabs{left:0;right:0;transform:none;bottom:0;width:100%;max-width:none;height:calc(76px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-radius:22px 22px 0 0;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(15,28,80,.06);align-items:start;padding-top:8px}
+nav.tabs{left:0;right:0;transform:none;bottom:0;width:100%;max-width:none;height:calc(76px + var(--sab,env(safe-area-inset-bottom,0px)));padding-bottom:var(--sab,env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(15,28,80,.06);align-items:start;padding-top:8px}
 nav.tabs button{height:52px;border-radius:14px;color:var(--ink3);position:relative}
 nav.tabs button.on{background:transparent;color:var(--pri-ink)}
 nav.tabs button.on::before{content:"";position:absolute;top:-8px;left:50%;width:22px;height:3px;margin-left:-11px;border-radius:2px;background:currentColor}
@@ -284,9 +284,9 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 .carousel>:only-child{flex-basis:100%}
 .dots{display:flex;justify-content:center;gap:5px;margin-top:8px}.dots i{width:6px;height:6px;border-radius:3px;background:var(--track);transition:all .2s}.dots i.on{width:16px;background:var(--pri)}
 /* xabarlar tepada */
-.toast{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;border-radius:14px;animation:tin .22s cubic-bezier(.2,.8,.2,1)}
+.toast{top:calc(var(--sat,env(safe-area-inset-top,0px)) + 12px);bottom:auto;border-radius:14px;animation:tin .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes tin{from{transform:translate(-50%,-14px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-.qpill{top:calc(env(safe-area-inset-top,0px) + 62px)}
+.qpill{top:calc(var(--sat,env(safe-area-inset-top,0px)) + 62px)}
 /* yuklanish skeleti */
 .sk{background:linear-gradient(90deg,var(--track) 0%,rgba(255,255,255,.6) 50%,var(--track) 100%);background-size:200% 100%;animation:skm 1.2s linear infinite;border-radius:18px}
 :root[data-theme=dark] .sk{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.1),rgba(255,255,255,.05));background-size:200% 100%}
@@ -321,7 +321,7 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 </style>
 </head>
 <body>
-<div id="app"><div style="padding:calc(18px + env(safe-area-inset-top)) 18px 0"><div class="between"><div class="sk" style="width:150px;height:44px;border-radius:14px"></div><div class="sk" style="width:96px;height:44px;border-radius:14px"></div></div><div class="sk" style="height:220px;border-radius:28px;margin-top:18px"></div><div class="sk" style="height:76px;margin-top:16px"></div><div class="sk" style="height:200px;margin-top:16px"></div></div></div>
+<div id="app"><div style="padding:calc(18px + var(--sat,env(safe-area-inset-top,0px))) 18px 0"><div class="between"><div class="sk" style="width:150px;height:44px;border-radius:14px"></div><div class="sk" style="width:96px;height:44px;border-radius:14px"></div></div><div class="sk" style="height:220px;border-radius:28px;margin-top:18px"></div><div class="sk" style="height:76px;margin-top:16px"></div><div class="sk" style="height:200px;margin-top:16px"></div></div></div>
 <nav class="tabs" id="tabs" style="display:none"></nav>
 <div id="add"></div>
 <div class="overlay" id="sheet" data-a="closeSheetBg"><div class="panel" id="panel"></div></div>
@@ -338,12 +338,39 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 /* GitHub Pages / Telegram uchun: Apps Script "Web app" havolasi (…/exec).
    Apps Script ichida ochilganda kerak emas. */
 var API_URL = '';
-var VERSION = '5.3.1';
+var VERSION = '5.4.0';
 
 /* ---------------- Muhit ---------------- */
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
 var IN_GAS = !!(window.google && google.script && google.script.run);
-if (TG) { try { TG.ready(); TG.expand(); TG.BackButton.onClick(function () { back(); }); } catch (e) {} }
+/* 5.4: havoladagi parametrlar (?api=…&p=…). /exec havolasi ochiq GitHub sahifasiga yozilmaydi:
+   uni faqat sizning "Moliya" tugmangiz va bot tugmalari olib keladi */
+var QS = (function () { var o = {}; try { location.search.replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); o[decodeURIComponent(i < 0 ? kv : kv.slice(0, i))] = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); }); } catch (e) {} return o; })();
+if (QS.api && /^https:\/\/script\.google\.com\/.+\/exec$/.test(QS.api)) { try { localStorage.setItem('moliya_api', QS.api); } catch (e) {} }
+var ROUTE = QS.p || (TG && TG.initDataUnsafe && TG.initDataUnsafe.start_param) || '';
+function tgv(v) { try { return !!TG && TG.isVersionAtLeast(v); } catch (e) { return false; } }
+var TGM = !!TG && /^(ios|android)$/.test(TG.platform || '');
+/* Telegram bilan uyg'unlik: to'liq ekran, pastga surganda yopilmaslik, mavzu, xavfsiz chegaralar */
+function tgInsets() {
+  if (!TG) return;
+  var r = document.documentElement, fs = !!TG.isFullscreen, a = TG.safeAreaInset || {}, c = TG.contentSafeAreaInset || {};
+  r.classList.toggle('tgfs', fs);
+  if (fs) { r.style.setProperty('--sat', ((a.top || 0) + (c.top || 0)) + 'px'); r.style.setProperty('--sab', Math.max(a.bottom || 0, c.bottom || 0) + 'px'); }
+  else { r.style.removeProperty('--sat'); r.style.removeProperty('--sab'); }
+}
+if (TG) {
+  try { TG.ready(); TG.expand(); TG.BackButton.onClick(function () { back(); }); } catch (e) {}
+  try { if (tgv('7.7')) TG.disableVerticalSwipes(); } catch (e) {}
+  try { if (TGM && tgv('8.0') && localStorage.getItem('moliya_tgfs') !== '0') TG.requestFullscreen(); } catch (e) {}
+  try {
+    ['fullscreenChanged', 'safeAreaChanged', 'contentSafeAreaChanged', 'viewportChanged'].forEach(function (ev) { TG.onEvent(ev, tgInsets); });
+    TG.onEvent('fullscreenFailed', function () { tgInsets(); });
+    TG.onEvent('themeChanged', function () { if (D) applyTheme(); });
+    TG.onEvent('activated', function () { tgActivated(); });
+    TG.onEvent('deactivated', function () { tgDeactivated(); });
+  } catch (e) {}
+  tgInsets();
+}
 
 /* ---------------- Belgilar (SVG) ---------------- */
 var IC = {
@@ -491,6 +518,9 @@ function short(n, c) {
   return fmt(n, c);
 }
 function haptic(t) { try { if (TG) TG.HapticFeedback.impactOccurred(t || 'light'); else if (navigator.vibrate) navigator.vibrate(8); } catch (e) {} }
+// Telegram'ning alohida tebranishlari: muvaffaqiyat / xato / tanlash
+function hapticN(t) { try { if (TG && tgv('6.1')) TG.HapticFeedback.notificationOccurred(t || 'success'); else if (navigator.vibrate) navigator.vibrate(t === 'error' ? [18, 40, 18] : 12); } catch (e) {} }
+function hapticS() { try { if (TG && tgv('6.1')) TG.HapticFeedback.selectionChanged(); else haptic(); } catch (e) {} }
 function toast(t, ms) { var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, ms || 2600); }
 function rawStore(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 // Maxfiy kalitlar (kirish kaliti, kesh, navbat) xotirada ochiq, telefonda faqat shifrlangan holda yotadi
@@ -570,6 +600,7 @@ function api_(fn, args, quiet) {
     var onErr = function (e) {
       var m = String(e && e.message || e).replace(/^Error:\s*/, '');
       if (/^(AUTH|PAIR_NEEDED)$/.test(m) && !TG && fn !== 'pair') { store('moliya_tok', null); store('moliya_devid', null); showPair(m === 'PAIR_NEEDED'); }
+      else if (m === 'AUTH' && TG) tgExpired();
       else if (!quiet && !(fn === 'saveTransaction' && isNetErr(e))) toast('Xato: ' + m, 4000);
       fail(e);
     };
@@ -590,10 +621,11 @@ function load() {
   return api('getData').then(set);
 }
 function set(d) {
-  D = applyQueue(d); _bal = null;
+  D = applyQueue(d); _bal = null; set._fresh = true;
   applyTheme();
   try { store('moliya_cache', JSON.stringify(d)); } catch (e) {}
   render();
+  if (ROUTE) setTimeout(routeGo, 0);
   return d;
 }
 function applyTheme() {
@@ -602,6 +634,13 @@ function applyTheme() {
   else dark = m === 'tungi';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   var mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.setAttribute('content', dark ? '#1A2350' : '#F6F8FF');
+  tgColors(dark);
+}
+// Telegram'ning tepa paneli, fon va pastki chizig'i ilova rangida (oq "sayt" paneli o'rniga)
+function tgColors(dark) {
+  if (!TG) return;
+  try { if (tgv('6.1')) { TG.setHeaderColor(dark ? '#070C22' : '#F4F7FE'); TG.setBackgroundColor(dark ? '#0B1230' : '#EBF0FC'); } } catch (e) {}
+  try { if (tgv('7.10')) TG.setBottomBarColor(dark ? '#0E1638' : '#E2E9FB'); } catch (e) {}
 }
 var THEMES = { tizim: ['auto', "Tizim bo'yicha"], yorug: ['sun', "Yorug'"], tungi: ['moon', 'Tungi'] };
 
@@ -1124,6 +1163,17 @@ function vSettings() {
     row('csv', '', 'dl', 'CSV faylga eksport') +
     row('import', '', 'ul', 'CSV dan import (Meyyor va boshqa)') + '</div>';
   var lt = function (on) { return '<span class="toggle ' + (on ? 'on' : '') + '" role="switch" aria-checked="' + on + '"></span>'; };
+  if (tg) {
+    tgHomeCheck();
+    var tgr = (TGM && tgv('8.0') ? row('tgFs', '', 'phone', 'To\'liq ekran', lt(!!TG.isFullscreen)) : '') +
+      (tgv('8.0') ? row('tgHome', '', 'plus', 'Telefon bosh ekraniga qo\'shish', TGHS === 'added' ? val('Qo\'shilgan ✓') : null) : '');
+    if (tgr) h += '<div class="label-up">Telegram</div><div class="glass list">' + tgr + '</div>';
+    h += '<div class="label-up">Xavfsizlik</div><div class="glass list">' +
+      row('lockTog', '', 'lock', 'Ilovani PIN bilan qulflash', lt(lockOn())) +
+      (lockOn() ? row('lockChange', '', 'lock', 'Qulf PIN\'ini almashtirish') : '') +
+      (BIO_OK && lockOn() ? row('bioTog', '', 'finger', bioName() + ' bilan ochish', lt(bioOn())) : '') + '</div>' +
+      '<div class="muted small" style="margin:6px 6px 0">Telegram ichidagi qulf. PIN faqat shu telefonda saqlanadi. Ilovadan 1 daqiqadan ko\'p chiqib ketsangiz, qayta so\'raladi.</div>';
+  }
   if (!tg) h += '<div class="label-up">Xavfsizlik</div><div class="glass list">' +
     row('lockTog', '', 'lock', 'Ilovani PIN bilan qulflash', lt(lockOn())) +
     (lockOn() ? row('lockChange', '', 'lock', 'Qulf PIN\'ini almashtirish') : '') +
@@ -1466,9 +1516,10 @@ function openAdd(o) {
     if (turi === 'otkazma') F.hisobga = (acc.find(function (a) { return a.id !== F.hisob; }) || {}).id;
   }
   $('#add').classList.add('open'); document.body.style.overflow = 'hidden';
+  try { if (TG && tgv('6.2')) TG.enableClosingConfirmation(); } catch (e) {}
   renderAdd(); syncBack();
 }
-function closeAdd() { $('#add').classList.remove('open'); document.body.style.overflow = ''; F = null; syncBack(); }
+function closeAdd() { $('#add').classList.remove('open'); document.body.style.overflow = ''; F = null; try { if (TG && tgv('6.2')) TG.disableClosingConfirmation(); } catch (e) {} syncBack(); }
 function evalExpr(e) {
   var parts = String(e).replace(/[+−]$/, '').split(/([+−])/), v = 0, op = '+';
   parts.forEach(function (p) { if (p === '+' || p === '−') op = p; else if (p !== '') v += (op === '+' ? 1 : -1) * Number(p); });
@@ -1523,9 +1574,9 @@ function keyPress(k) {
 }
 function saveTx() {
   var v = evalExpr(F.expr);
-  if (!(v > 0)) return toast('Summani kiriting');
-  if (!F.hisob) return toast('Hisobni tanlang');
-  if (F.turi !== 'otkazma' && !F.kategoriya) { toast('Kategoriyani tanlang'); var c = document.querySelector('.cats'); if (c) c.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 250); return; }
+  if (!(v > 0)) { hapticN('error'); return toast('Summani kiriting'); }
+  if (!F.hisob) { hapticN('error'); return toast('Hisobni tanlang'); }
+  if (F.turi !== 'otkazma' && !F.kategoriya) { hapticN('error'); toast('Kategoriyani tanlang'); var c = document.querySelector('.cats'); if (c) c.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], 250); return; }
   if (F.turi === 'otkazma' && (!F.hisobga || F.hisobga === F.hisob)) return toast('Ikki xil hisob tanlang');
   if (F.turi !== 'otkazma' && !String(F.izoh || '').trim() && /boshqa/i.test((D.categories.find(function (c) { return c.id === F.kategoriya; }) || {}).nomi || '')) { toast('"Boshqa" uchun qisqa izoh yozing: nima edi?', 3500); return act.note(); }
   var isNew = !F.id, t = { id: F.id || cid(), turi: F.turi, summa: v, hisob: F.hisob, kategoriya: F.turi === 'otkazma' ? '' : F.kategoriya, hisobga: F.turi === 'otkazma' ? F.hisobga : '', summa2: F.turi === 'otkazma' && F.summa2 ? parseNum(F.summa2) : '', sana: F.sana, izoh: F.izoh, kurs: F.kurs || '' };
@@ -1533,7 +1584,7 @@ function saveTx() {
   // 5.2: bir zumda saqlash. Amal avval telefonga (shifrlangan navbatga) yoziladi va darhol ko'rinadi,
   // serverga orqa fonda yuboriladi. Navbatdagi amal hech qachon o'z-o'zidan o'chmaydi.
   var q = queue().filter(function (x) { return x.id !== t.id; }); q.push(Object.assign({ yaratilgan: new Date().toISOString() }, t)); queue(q);
-  closeAdd(); set(D); haptic('medium');
+  closeAdd(); set(D); hapticN('success');
   if (navigator.onLine) toast(isNew ? 'Saqlandi ✓' : 'Yangilandi ✓');
   else toast('Internet yo\'q: telefonda saqlandi, aloqa tiklanganda o\'zi yuboriladi', 4000);
   if (t.turi === 'chiqim') setTimeout(function () { budgetWarn(t); }, 900);
@@ -1743,7 +1794,7 @@ window.addEventListener('online', function () { flushQueue(); });
 // Qulf faqat shu telefonda ishlaydi. Barmoq izi/yuzni telefonning o'zi tekshiradi (WebAuthn),
 // biometrik ma'lumot hech qayerga yuborilmaydi.
 var LOCK = { on: false, bio: false, hiddenAt: 0, wrong: 0, until: 0, entry: '' };
-function lockOn() { return store('moliya_lock') === '1' && !!lockInfo() && !TG; }
+function lockOn() { return store('moliya_lock') === '1' && !!lockInfo(); }
 // Qulf PIN'i faqat shu telefonda, PBKDF2 xeshi ko'rinishida saqlanadi va serverga yuborilmaydi
 function lockInfo() { try { return JSON.parse(store('moliya_lockh') || 'null'); } catch (e) { return null; } }
 function pinHash(pin, salt) {
@@ -1753,15 +1804,32 @@ function pinHash(pin, salt) {
 function setLockPin(pin) { var sl = rnd(16); return pinHash(pin, sl).then(function (h) { store('moliya_lockh', JSON.stringify({ s: b64(sl), h: h, n: pin.length })); }); }
 function checkLockPin(pin) { var i = lockInfo(); if (!i) return Promise.resolve(false); return pinHash(pin, unb64(i.s)).then(function (h) { return h === i.h; }); }
 function lockWait() { try { return JSON.parse(store('moliya_lockw') || '{"w":0,"u":0}'); } catch (e) { return { w: 0, u: 0 }; } }
-function bioOn() { return lockOn() && !!store('moliya_bio'); }
+function bioOn() { return lockOn() && (TG ? store('moliya_tgbio') === '1' && !!tgBM() : !!store('moliya_bio')); }
+/* 5.4: Telegram ichida Telegram'ning o'z Face ID / barmoq izi tizimi (BiometricManager).
+   Biometrik ma'lumot Telegram va telefondan chiqmaydi, bizga faqat "tasdiqlandi / yo'q" keladi */
+function tgBM() { return TG && tgv('7.2') && TG.BiometricManager ? TG.BiometricManager : null; }
+function bioName() { var b = tgBM(); return b && b.biometricType === 'face' ? 'Face ID / yuz' : b && b.biometricType === 'finger' ? 'Barmoq izi' : 'Barmoq izi / yuz'; }
+function tgBioAuth(reason) { return new Promise(function (ok, fail) { tgBM().authenticate({ reason: reason || 'Moliya ilovasini ochish' }, function (s) { s ? ok() : fail(new Error('bio')); }); }); }
+function tgBioRegister() {
+  return new Promise(function (ok, fail) {
+    var B = tgBM(); if (!B || !B.isBiometricAvailable) return fail(new Error('Bu telefonda Telegram biometriyasi mavjud emas'));
+    var go = function () { tgBioAuth('Qulfni yoqish uchun tasdiqlang').then(function () { store('moliya_tgbio', '1'); ok(); }, fail); };
+    if (B.isAccessGranted) return go();
+    if (B.isAccessRequested) { toast('Telegram sozlamalarida biometriyaga ruxsat bering', 4000); try { B.openSettings(); } catch (e) {} return fail(new Error('denied')); }
+    B.requestAccess({ reason: 'Moliya ilovasini Face ID yoki barmoq izi bilan ochish uchun' }, function (g) { g ? go() : fail(new Error('denied')); });
+  });
+}
 function bioAvail() {
   try { if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false); return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; }); } catch (e) { return Promise.resolve(false); }
 }
-var BIO_OK = false; bioAvail().then(function (v) { BIO_OK = v && !IN_GAS; if (D && S.sub === 'settings') render(); });
+var BIO_OK = false;
+if (TG) { try { if (tgBM()) tgBM().init(function () { BIO_OK = !!tgBM().isBiometricAvailable; if (D && S.sub === 'settings') render(); }); } catch (e) {} }
+else bioAvail().then(function (v) { BIO_OK = v && !IN_GAS; if (D && S.sub === 'settings') render(); });
 function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
 function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
 function unb64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
 function bioRegister() {
+  if (TG) return tgBioRegister();
   return navigator.credentials.create({ publicKey: {
     challenge: rnd(32), rp: { name: 'Abduqodir · Moliya' },
     user: { id: rnd(16), name: 'moliya', displayName: userName() || 'Moliya' },
@@ -1770,6 +1838,7 @@ function bioRegister() {
   } }).then(function (c) { store('moliya_bio', b64(c.rawId)); });
 }
 function bioCheck() {
+  if (TG) return tgBioAuth();
   return navigator.credentials.get({ publicKey: { challenge: rnd(32), allowCredentials: [{ type: 'public-key', id: unb64(store('moliya_bio')) }], userVerification: 'required', timeout: 60000 } });
 }
 function showLock() {
@@ -1777,7 +1846,7 @@ function showLock() {
   LOCK.entry = '';
   var n = (lockInfo() || {}).n || 4, el = document.createElement('div');
   el.id = 'lock';
-  el.innerHTML = '<div class="lk-top">' + logo(64) + '<div class="lk-t">Abduqodir · Moliya</div><div class="lk-s" id="lkMsg">' + (bioOn() ? 'Barmoq izi, yuz yoki PIN bilan oching' : 'PIN kodni kiriting') + '</div>' +
+  el.innerHTML = '<div class="lk-top">' + logo(64) + '<div class="lk-t">Abduqodir · Moliya</div><div class="lk-s" id="lkMsg">' + (bioOn() ? (TG ? bioName() : 'Barmoq izi, yuz') + ' yoki PIN bilan oching' : 'PIN kodni kiriting') + '</div>' +
     '<div class="lk-dots" id="lkDots">' + new Array(n + 1).join('<i></i>') + '</div></div>' +
     '<div class="lk-keys">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'bio', '0', 'del'].map(function (k) {
       if (k === 'bio') return bioOn() ? '<button data-k="bio" aria-label="Barmoq izi yoki yuz">' + ic('finger', 28, 1.8) + '</button>' : '<span></span>';
@@ -1802,7 +1871,7 @@ function lockKey(k) {
   if (LOCK.entry.length === n) { LOCK.busy = true; checkLockPin(LOCK.entry).then(function (ok) {
     LOCK.busy = false;
     if (ok) { store('moliya_lockw', null); return unlock(); }
-    LOCK.entry = ''; lockDots(); lw = lockWait(); lw.w++;
+    LOCK.entry = ''; lockDots(); lw = lockWait(); lw.w++; hapticN('error');
     var d = $('#lkDots'); if (d) d.animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], 260);
     // Har 5 ta xatodan keyin kutish 2 baravar uzayadi: 30 s, 1 daq, 2 daq, 4 daq...
     if (lw.w % 5 === 0) { var sec = 30 * Math.pow(2, Math.min(lw.w / 5 - 1, 10)); lw.u = Date.now() + sec * 1000; lockMsg(lw.w + ' marta xato. ' + (sec < 60 ? sec + ' soniya' : Math.round(sec / 60) + ' daqiqa') + ' kuting', true); }
@@ -1812,9 +1881,9 @@ function lockKey(k) {
 }
 function lockBio() {
   if (!bioOn()) return;
-  bioCheck().then(unlock).catch(function () { lockMsg('Barmoq izi/yuz tasdiqlanmadi. PIN kiriting'); });
+  bioCheck().then(unlock).catch(function () { lockMsg((TG ? bioName() : 'Barmoq izi/yuz') + ' tasdiqlanmadi. PIN kiriting'); });
 }
-function unlock() { var l = $('#lock'); if (!l) return; LOCK.wrong = 0; store('moliya_seen', String(Date.now())); l.classList.add('out'); setTimeout(function () { l.remove(); }, 220); haptic('medium'); }
+function unlock() { var l = $('#lock'); if (!l) return; LOCK.wrong = 0; store('moliya_seen', String(Date.now())); l.classList.add('out'); setTimeout(function () { l.remove(); }, 220); hapticN('success'); }
 // Ochiq turgan ilova yangilansa (obnavit), 1 daqiqa ichida qayta kod so'ralmaydi
 function lockSeen() { if (lockOn() && !$('#lock')) store('moliya_seen', String(Date.now())); }
 window.addEventListener('pagehide', lockSeen); window.addEventListener('beforeunload', lockSeen);
@@ -1822,6 +1891,35 @@ document.addEventListener('visibilitychange', function () {
   if (document.hidden) { LOCK.hiddenAt = Date.now(); lockSeen(); }
   else if (lockOn() && LOCK.hiddenAt && Date.now() - LOCK.hiddenAt > 60000) showLock();
 });
+
+/* 5.4: Telegram'da ilova yig'ilib qayta ochilganda: 1 daqiqadan ko'p bo'lsa qulf, ma'lumot jimgina yangilanadi */
+var TGA = { last: Date.now(), exp: false };
+function tgDeactivated() { LOCK.hiddenAt = Date.now(); lockSeen(); }
+function tgActivated() {
+  if (lockOn() && LOCK.hiddenAt && Date.now() - LOCK.hiddenAt > 60000) showLock();
+  if (D && Date.now() - TGA.last > 30000 && S.sub !== 'review') { TGA.last = Date.now(); api_('getData', [], true).then(set, function () {}); }
+}
+function tgExpired() {
+  if (TGA.exp) return; TGA.exp = true;
+  sheet('<h3>Ilovani qayta oching</h3><div class="muted small" style="margin-bottom:14px">Telegram kirish ruxsati 24 soatda yangilanadi. Ilova uzoq ochiq turgani uchun ruxsat eskirdi. Ma\'lumotlaringiz joyida, yuborilmagan amallar telefonda saqlangan.</div><button class="btn btn-pri" data-a="tgClose">Yopish va qayta ochish</button>');
+  hapticN('warning');
+}
+/* Bot tugmalari va havoladan to'g'ridan-to'g'ri kerakli ekranga: ?p=reja | review | kecha | qarz | tolov | tahlil | hisob | add | tx_<id> */
+function routeGo() {
+  var p = String(ROUTE || ''); if (!p || !D) return;
+  var tx = /^tx[_:](.+)$/.exec(p);
+  if (tx) { var t = D.transactions.find(function (x) { return x.id === tx[1]; }); if (!t && !set._fresh) return; ROUTE = ''; if (t) openAdd({ id: t.id }); else toast('Amal topilmadi: o\'chirilgan bo\'lishi mumkin', 3000); return; }
+  ROUTE = '';
+  var m = {
+    add: function () { openAdd(); }, reja: function () { openSub('reja'); }, review: function () { R = null; openSub('review'); },
+    kecha: function () { S.hq = ''; S.ht = 'all'; S.hacc = ''; S.hcat = ''; S.accBack = false; openSub('history'); }, tarix: function () { m.kecha(); },
+    qarz: function () { S.plan = 'debt'; go('budget'); }, tolov: function () { S.plan = 'rec'; go('budget'); }, tahlil: function () { go('stats'); }, hisob: function () { go('accounts'); }
+  };
+  if (m[p]) m[p]();
+}
+if (IN_GAS && google.script.url) { try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.p; if (p && !ROUTE) { ROUTE = p; if (D) routeGo(); } }); } catch (e) {} }
+var TGHS = '';
+function tgHomeCheck() { try { if (TG && tgv('8.0') && !TGHS) TG.checkHomeScreenStatus(function (st) { TGHS = st || 'unknown'; if (D && S.sub === 'settings') render(); }); } catch (e) {} }
 
 /* ================= PASTKI OYNALAR (sheet) ================= */
 function sheet(html) { $('#panel').innerHTML = '<div class="grab"></div>' + html; $('#sheet').classList.add('open'); syncBack(); }
@@ -2041,7 +2139,7 @@ var act = {
     if (v === 'otkazma' && (!F.hisobga || F.hisobga === F.hisob)) F.hisobga = (activeAccs().find(function (a) { return a.id !== F.hisob; }) || {}).id;
     renderAdd();
   },
-  fCat: function (v) { haptic(); F.kategoriya = v; renderAdd(); },
+  fCat: function (v) { hapticS(); F.kategoriya = v; renderAdd(); },
   key: function (v) { keyPress(v); },
   pickAcc: function (v) { pickAcc(v); },
   setAcc: function (v) { var p = v.split(':'); F[p[0]] = p[1]; F.s2edited = false; closeSheet(); renderAdd(); },
@@ -2168,7 +2266,7 @@ var act = {
   setBase: function (c) { D.settings.asosiy_valyuta = c; closeSheet(); render(); api('saveSettings', { asosiy_valyuta: c }); },
   theme: function () { sheet('<h3>Mavzu</h3><div class="glass list">' + Object.keys(THEMES).map(function (k) { var on = (setv('mavzu') || 'tizim') === k; return '<button class="li" data-a="setTheme" data-v="' + k + '"><span class="orb o40' + (on ? ' pri' : '') + '">' + ic(THEMES[k][0], 18) + '</span><span class="mid"><div class="t">' + THEMES[k][1] + '</div>' + (k === 'tizim' ? '<div class="s">Telefon sozlamasiga qarab o\'zi almashadi</div>' : '') + '</span>' + (on ? ic('check', 18) : '') + '</button>'; }).join('') + '</div>'); },
   lockTog: function () {
-    if (lockOn()) { store('moliya_lock', null); store('moliya_bio', null); store('moliya_lockh', null); toast('Qulf o\'chirildi'); return render(); }
+    if (lockOn()) { store('moliya_lock', null); store('moliya_bio', null); store('moliya_tgbio', null); store('moliya_lockh', null); toast('Qulf o\'chirildi'); return render(); }
     lockPinSheet(false);
   },
   lockChange: function () { lockPinSheet(true); },
@@ -2222,9 +2320,15 @@ var act = {
   qRetry: function (id) { queue(queue().map(function (x) { if (x.id === id) { x = Object.assign({}, x); delete x._err; } return x; })); closeSheet(); flushQueue(); },
   qDel: function (id) { ask('Bu amal butunlay o\'chiriladi. Ishonchingiz komilmi?').then(function () { queue(queue().filter(function (x) { return x.id !== id; })); if (D) { D.transactions = D.transactions.filter(function (x) { return !(x._q && x.id === id); }); _bal = null; render(); api_('getData', [], true).then(set, function () {}); } queueSheet(); }); },
   bioTog: function () {
-    if (bioOn()) { store('moliya_bio', null); toast('Barmoq izi/yuz o\'chirildi'); return render(); }
-    bioRegister().then(function () { toast('Barmoq izi/yuz yoqildi'); render(); }).catch(function (e) { toast('Yoqilmadi: telefonda ekran qulfi (barmoq izi yoki yuz) sozlanganini tekshiring', 4500); });
+    if (bioOn()) { store(TG ? 'moliya_tgbio' : 'moliya_bio', null); toast((TG ? bioName() : 'Barmoq izi/yuz') + ' o\'chirildi'); return render(); }
+    bioRegister().then(function () { hapticN('success'); toast((TG ? bioName() : 'Barmoq izi/yuz') + ' yoqildi'); render(); }).catch(function (e) { if (e && e.message === 'denied') return; toast('Yoqilmadi: telefonda ekran qulfi (barmoq izi yoki yuz) sozlanganini tekshiring', 4500); });
   },
+  tgFs: function () {
+    try { if (TG.isFullscreen) { TG.exitFullscreen(); localStorage.setItem('moliya_tgfs', '0'); } else { TG.requestFullscreen(); localStorage.removeItem('moliya_tgfs'); } } catch (e) {}
+    haptic(); setTimeout(render, 400);
+  },
+  tgHome: function () { if (TGHS === 'added') return toast('Bosh ekranda allaqachon bor ✓'); try { TG.addToHomeScreen(); TG.onEvent('homeScreenAdded', function () { TGHS = 'added'; toast('Bosh ekranga qo\'shildi ✓'); if (S.sub === 'settings') render(); }); } catch (e) { toast('Bu Telegram versiyasida mavjud emas'); } },
+  tgClose: function () { try { TG.close(); } catch (e) {} },
   reja: function () { closeSheet(); openSub('reja'); },
   planForm: function () { planForm(); },
   rjPick: function (v) { var i = $('#rjQ'); if (i) { i.value = fmtInput(v); rjPreview(); } haptic(); },
@@ -2339,7 +2443,8 @@ if (window.matchMedia) try { matchMedia('(prefers-color-scheme: dark)').addEvent
 secInit().then(migrateV5).catch(function (e) { console.warn(e); }).then(function start() {
   if (lockOn() && !(Date.now() - Number(store('moliya_seen') || 0) < 60000)) showLock();
   var c = store('moliya_cache');
-  if (c && (TG || store('moliya_tok'))) { try { D = JSON.parse(c); applyQueue(D); applyTheme(); render(); } catch (e) {} }
+  if (c && (TG || store('moliya_tok'))) { try { D = JSON.parse(c); applyQueue(D); applyTheme(); render(); if (ROUTE) routeGo(); } catch (e) {} }
+  if (TG && !tgv('6.1')) toast('Telegram\'ingiz eski. Ilova to\'liq ishlashi uchun Telegram\'ni yangilang', 5000);
   updQ();
   var l = load(); if (l && l.then) l.then(flushQueue, function () { if (D) toast('Oflayn rejim: oxirgi saqlangan ma\'lumotlar ko\'rsatilmoqda', 3500); });
 });
