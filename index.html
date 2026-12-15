@@ -304,6 +304,10 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 .cats button .orb{background:var(--glass);box-shadow:var(--glass-sh);color:var(--chipi);border:1px solid var(--glass-b)}
 .cats button.on span.n{color:var(--pri-ink)}
 .catlbl{font-size:12px;font-weight:700;color:var(--ink2);padding:10px 20px 0}
+/* 5.4.2: past oynada (kompyuter, Telegram Desktop) qismlar bir-biriga chiqmaydi: forma suriladi, tugmalar ixchamlashadi */
+#add{overflow-y:auto;overscroll-behavior:contain}#add>*{flex-shrink:0}
+@media (max-height:760px){.amount{padding:6px 20px 2px}.amount .val{font-size:40px}.cats{grid-template-rows:auto;padding:8px 16px 4px}.cats .orb.o54{width:46px;height:46px}.catlbl{padding-top:6px}.keys{gap:7px;padding-top:6px}.keys button{height:46px;border-radius:15px;font-size:21px}}
+@media (max-height:600px){.keys button{height:40px}.amount .val{font-size:34px}}
 .chip.orb.dark{background:var(--t1)}
 .donut{box-shadow:none}
 .donut>div{background:var(--card2);box-shadow:0 2px 10px rgba(15,28,80,.08)}
@@ -337,7 +341,7 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 /* GitHub Pages / Telegram uchun: Apps Script "Web app" havolasi (…/exec).
    Apps Script ichida ochilganda kerak emas. */
 var API_URL = '';
-var VERSION = '5.4.1';
+var VERSION = '5.4.2';
 
 /* ---------------- Muhit ---------------- */
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -1555,6 +1559,26 @@ function renderAdd() {
   }).join('') + '</div>';
   $('#add').innerHTML = h;
 }
+// 5.4.2: kompyuter klaviaturasidan yozish (raqamlar, + −, vergul/nuqta, Backspace, Enter = saqlash, Esc = yopish)
+document.addEventListener('keydown', function (e) {
+  var add = $('#add'); if (!F || !add || !add.classList.contains('open')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var t = e.target, tag = t && t.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || (t && t.isContentEditable)) return;
+  var sh = $('#sheet'); if (sh && sh.classList.contains('open')) return;
+  var k = e.key, m = null;
+  if (/^[0-9]$/.test(k)) m = k;
+  else if (k === '+') m = '+';
+  else if (k === '-' || k === '−') m = '−';
+  else if (k === ',' || k === '.' || k === 'Decimal' || e.code === 'NumpadDecimal') m = ',';
+  else if (k === 'Backspace') m = 'back';
+  else if (k === 'Enter') m = 'ok';
+  else if (k === 'Escape') { e.preventDefault(); return closeAdd(); }
+  if (!m) return;
+  e.preventDefault();
+  if (m === 'ok' && e.repeat) return;
+  keyPress(m);
+});
 function keyPress(k) {
   haptic();
   var e = F.expr, last = e.split(/[+−]/).pop();
