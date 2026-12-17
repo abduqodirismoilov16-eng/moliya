@@ -1,6 +1,6 @@
 // Moliya ilovasi: fayllarni telefonda saqlaydi. 5.4: avval telefondagi nusxa (bir zumda ochiladi),
 // yangi versiya fonda yuklanadi va keyingi ochilishda ishlaydi. Ma'lumotlar (server so'rovlari) har doim internetdan.
-var CACHE = 'moliya-5.4.2';
+var CACHE = 'moliya-5.4.3';
 var FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); })); self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
