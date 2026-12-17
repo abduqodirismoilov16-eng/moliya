@@ -190,7 +190,7 @@ select.inp{appearance:none}
 .lk-keys button{width:76px;height:76px;border-radius:38px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .lk-keys button:active{background:rgba(255,255,255,.28);transform:scale(.94)}
 .lk-keys button[data-k=bio],.lk-keys button[data-k=del]{background:transparent}
-.pend{display:inline-flex;vertical-align:-1px;margin-right:5px;color:var(--pri,#2148C9);opacity:.75;animation:pendSpin 1.4s linear infinite}@keyframes pendSpin{to{transform:rotate(360deg)}}.eyeb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;border:0;padding:0;background:rgba(33,72,201,.08);color:var(--ink2,#3A4670);cursor:pointer;flex:none}.eyeb.dk{background:rgba(255,255,255,.16);color:#fff}.qpill.bad{background:#C42B3C}.qpill{cursor:pointer;position:fixed;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px);left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#B26A00;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pend{display:inline-flex;vertical-align:-1px;margin-right:5px;color:var(--pri,#2148C9);opacity:.75;animation:pendSpin 1.4s linear infinite}@keyframes pendSpin{to{transform:rotate(360deg)}}.eyeb{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;border:0;padding:0;background:rgba(33,72,201,.08);color:var(--ink2,#3A4670);cursor:pointer;flex:none}.eyeb.dk{background:rgba(255,255,255,.16);color:#fff}.qpill.bad{background:#C42B3C}.ptr{position:fixed;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 10px);left:50%;transform:translateX(-50%);z-index:56;display:none;align-items:center;gap:6px;padding:7px 14px;border-radius:16px;background:rgba(255,255,255,.92);color:#2148C9;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(11,21,48,.18);pointer-events:none}.ptr.go svg{animation:pendSpin 1s linear infinite}[data-theme=dark] .ptr{background:rgba(26,35,80,.95);color:#AFC3FF}.qpill{cursor:pointer;position:fixed;top:calc(var(--sat,env(safe-area-inset-top,0px)) + 8px);left:50%;transform:translateX(-50%);z-index:55;display:none;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;background:#B26A00;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#0B1530;color:#fff;padding:12px 18px;border-radius:16px;font-size:14px;font-weight:600;z-index:60;display:none;max-width:calc(100% - 40px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .loading{display:flex;align-items:center;justify-content:center;min-height:70vh;flex-direction:column;gap:14px;color:var(--hdr);font-weight:600}
 .spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--track);border-top-color:var(--pri);animation:sp 1s linear infinite}
@@ -341,7 +341,7 @@ nav.tabs button.fab{width:58px;height:58px;border-radius:20px;margin-top:-20px;b
 /* GitHub Pages / Telegram uchun: Apps Script "Web app" havolasi (…/exec).
    Apps Script ichida ochilganda kerak emas. */
 var API_URL = '';
-var VERSION = '5.4.2';
+var VERSION = '5.4.3';
 
 /* ---------------- Muhit ---------------- */
 var TG = window.Telegram && Telegram.WebApp && Telegram.WebApp.initData ? Telegram.WebApp : null;
@@ -1912,7 +1912,11 @@ function lockSeen() { if (lockOn() && !$('#lock')) store('moliya_seen', String(D
 window.addEventListener('pagehide', lockSeen); window.addEventListener('beforeunload', lockSeen);
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { LOCK.hiddenAt = Date.now(); lockSeen(); }
-  else if (lockOn() && LOCK.hiddenAt && Date.now() - LOCK.hiddenAt > 60000) showLock();
+  else {
+    if (lockOn() && LOCK.hiddenAt && Date.now() - LOCK.hiddenAt > 60000) showLock();
+    // 5.4.3: alohida ilova (PWA) fondan qaytganda ham ma'lumot yangilanadi (Telegram'da buni 'activated' qiladi)
+    if (!TG) bgRefresh();
+  }
 });
 
 /* 5.4: Telegram'da ilova yig'ilib qayta ochilganda: 1 daqiqadan ko'p bo'lsa qulf, ma'lumot jimgina yangilanadi */
@@ -1920,8 +1924,38 @@ var TGA = { last: Date.now(), exp: false };
 function tgDeactivated() { LOCK.hiddenAt = Date.now(); lockSeen(); }
 function tgActivated() {
   if (lockOn() && LOCK.hiddenAt && Date.now() - LOCK.hiddenAt > 60000) showLock();
-  if (D && Date.now() - TGA.last > 30000 && S.sub !== 'review') { TGA.last = Date.now(); api_('getData', [], true).then(set, function () {}); }
+  bgRefresh();
 }
+/* 5.4.3: oxirgi yangilanishdan 30 soniyadan ko'p o'tgan bo'lsa, ma'lumot jimgina serverdan qayta olinadi.
+   Boshqa joyda (Telegram, kompyuter) kiritilgan amallar shu yerda ham ko'rinadi */
+function bgRefresh(force) {
+  if (!D || (!TG && !IN_GAS && !store('moliya_tok'))) return Promise.resolve(false);
+  if (!force && (Date.now() - TGA.last < 30000 || S.sub === 'review' || $('#add').classList.contains('open'))) return Promise.resolve(false);
+  if (bgRefresh.busy) return bgRefresh.busy;
+  TGA.last = Date.now();
+  return (bgRefresh.busy = api_('getData', [], true).then(function (d) { bgRefresh.busy = null; set(d); flushQueue(); return true; },
+    function (e) { bgRefresh.busy = null; if (force) toast(isNetErr(e) ? 'Internet yoki server bilan aloqa yo\'q' : 'Yangilab bo\'lmadi', 3000); return false; }));
+}
+/* 5.4.3: ro'yxat tepasida pastga tortib qo'yib yuborilsa, ma'lumot yangilanadi */
+var PTR = { y: null, d: 0 };
+function ptrOk() { return D && !$('#add').classList.contains('open') && !$('#sheet').classList.contains('open') && !$('#lock') && (window.scrollY || document.documentElement.scrollTop || 0) <= 0; }
+function ptrEl() { var e = $('#ptr'); if (!e) { e = document.createElement('div'); e.id = 'ptr'; e.className = 'ptr'; document.body.appendChild(e); } return e; }
+function ptrShow(d, txt) { var e = ptrEl(); e.innerHTML = ic('refresh', 16) + '<span>' + txt + '</span>'; e.style.opacity = Math.min(1, d / 70); e.style.transform = 'translate(-50%,' + Math.min(d, 90) * 0.6 + 'px)'; e.classList.toggle('go', txt.indexOf('…') >= 0); e.style.display = 'flex'; }
+function ptrHide() { var e = $('#ptr'); if (e) e.style.display = 'none'; }
+document.addEventListener('touchstart', function (ev) { PTR.y = ev.touches.length === 1 && ptrOk() && !bgRefresh.busy ? ev.touches[0].clientY : null; PTR.d = 0; }, { passive: true });
+document.addEventListener('touchmove', function (ev) {
+  if (PTR.y == null) return;
+  PTR.d = ev.touches[0].clientY - PTR.y;
+  if (PTR.d <= 8 || !ptrOk()) { if (PTR.d < -8) PTR.y = null; ptrHide(); return; }
+  ptrShow(PTR.d, PTR.d > 70 ? 'Qo\'yib yuboring' : 'Yangilash uchun torting');
+}, { passive: true });
+document.addEventListener('touchend', function () {
+  if (PTR.y == null) return; var d = PTR.d; PTR.y = null; PTR.d = 0;
+  if (d <= 70) return ptrHide();
+  ptrShow(80, 'Yangilanmoqda…'); hapticS();
+  bgRefresh(true).then(function (ok) { ptrHide(); if (ok) toast('Yangilandi ✓', 1500); });
+}, { passive: true });
+document.addEventListener('touchcancel', function () { PTR.y = null; ptrHide(); }, { passive: true });
 function tgExpired() {
   if (TGA.exp) return; TGA.exp = true;
   sheet('<h3>Ilovani qayta oching</h3><div class="muted small" style="margin-bottom:14px">Telegram kirish ruxsati 24 soatda yangilanadi. Ilova uzoq ochiq turgani uchun ruxsat eskirdi. Ma\'lumotlaringiz joyida, yuborilmagan amallar telefonda saqlangan.</div><button class="btn btn-pri" data-a="tgClose">Yopish va qayta ochish</button>');
